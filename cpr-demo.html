@@ -25,12 +25,9 @@
  .portfolio-simple .ov-quality>.ov-feedback{grid-column:1/-1}
  .portfolio-simple .ov-quality>.ov-hint{display:none}
 }
-@media(max-width:600px) and (orientation:portrait){
- .portfolio-simple .ov-main>.ov-panel:first-child .ov-scene{--photo-long:min(180vw,690px);height:var(--photo-long)!important;aspect-ratio:auto}
- .portfolio-simple .ov-main>.ov-panel:first-child .ov-original svg{position:absolute;top:50%;left:50%;width:var(--photo-long);height:calc(var(--photo-long)*0.513889);max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
-}
+
 @media(prefers-reduced-motion:reduce){.portfolio-simple *{scroll-behavior:auto!important}}
-</style></head><body><nav class="portfolio-top"><strong>EMT-ACTION · 原版互動教學</strong><a href="index.html">‹ 返回作品集</a><a id="simpleLink" href="cpr-demo.html">簡易版</a><a id="advancedLink" href="cpr-demo.html?mode=advanced">進階版</a><button type="button" onclick="location.reload()">重新練習</button></nav><main class="portfolio-wrap"><p class="portfolio-intro" id="intro"></p><div id="training"></div></main><footer class="portfolio-footer">網頁模擬，非實體安妮感測或臨床評量工具 · by ChatGPT</footer><script src="assets/ohca-original.js?v=20270101-audio2"></script><script>
+</style></head><body><nav class="portfolio-top"><strong>EMT-ACTION · 原版互動教學</strong><a href="index.html">‹ 返回作品集</a><a id="simpleLink" href="cpr-demo.html">簡易版</a><a id="advancedLink" href="cpr-demo.html?mode=advanced">進階版</a><button type="button" onclick="location.reload()">重新練習</button></nav><main class="portfolio-wrap"><p class="portfolio-intro" id="intro"></p><div id="training"></div></main><footer class="portfolio-footer">網頁模擬，非實體安妮感測或臨床評量工具 · by ChatGPT</footer><script src="assets/ohca-original.js?v=20270101-quality4"></script><script>
 const simple=new URLSearchParams(location.search).get("mode")!=="advanced";document.getElementById(simple?"simpleLink":"advancedLink").classList.add("active");document.getElementById("intro").textContent=simple?"原版安妮胸骨定位、按壓行程、回彈、速率及節拍器。定位後即可練習，亦可觀察側視呼吸情境。":"原版 OHCA 引導式流程：現場安全、患者與呼吸評估、求援、胸骨定位、CPR 與 AED。示範時間經縮短。";mountOhcaTraining(document.getElementById("training"),"index.html",simple);
 
 /* Portfolio mobile enhancement only. Original location, compression, recoil and speed algorithms are untouched. */
@@ -42,7 +39,7 @@ if(simple){
   info.type="button";info.className="mobile-practice-info";info.textContent="ⓘ";info.setAttribute("aria-label","查看 CPR 判斷依據");
   heading.append(info);
   const dialog=document.createElement("dialog");dialog.className="portfolio-practice-dialog";dialog.setAttribute("aria-labelledby","practice-info-title");
-  dialog.innerHTML='<h2 id="practice-info-title">CPR 判斷依據</h2><dl><dt>按壓位置</dt><dd>胸部中央、胸骨下半部；依原版安妮圖片的定位區域判斷，畫面放大或旋轉不改變定位區域。</dd><dt>深度與回彈</dt><dd>長按使模擬行程下降，放開後回彈。原版固定行程速度為每分鐘 130 次的完整往返（單向約 231 毫秒）。必須從完全回彈開始、按到底後放開並完全回彈，才計為一次完整按壓。</dd><dt>按壓速率</dt><dd>依最近兩個按壓間隔的平均值換算每分鐘次數，原版參考範圍為 100–120 次／分。節拍器為 110 次／分。</dd><dt>中斷提示</dt><dd>原版在符合判定條件且中斷超過 10 秒時提示恢復胸外按壓。</dd><dt>限制</dt><dd>以上為網頁模擬程式的判定方式，非真實按壓深度（cm）、力量或臨床技能評量。</dd></dl><button type="button" data-info-close>關閉</button>';
+  dialog.innerHTML='<h2 id="practice-info-title">CPR 判斷依據</h2><dl><dt>按壓位置</dt><dd>胸部中央、胸骨下半部；依原版安妮圖片的定位區域判斷，畫面放大不改變定位區域。</dd><dt>深度與回彈</dt><dd>長按使模擬行程下降，放開後回彈。原版固定行程速度為每分鐘 130 次的完整往返（單向約 231 毫秒）。必須從完全回彈開始、按到底後放開並完全回彈，才計為一次完整按壓。未到底即放開、尚未回彈就再次按壓，或長時間按住底部，均會出現品質警示；語音重複提示設有間隔。</dd><dt>按壓速率</dt><dd>依最近兩個按壓間隔的平均值換算每分鐘次數，原版參考範圍為 100–120 次／分。節拍器為 110 次／分。</dd><dt>中斷提示</dt><dd>原版在符合判定條件且中斷超過 10 秒時提示恢復胸外按壓。</dd><dt>限制</dt><dd>以上為網頁模擬程式的判定方式，非真實按壓深度（cm）、力量或臨床技能評量。</dd></dl><button type="button" data-info-close>關閉</button>';
   root.append(dialog);
   info.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});
   dialog.querySelector("[data-info-close]").onclick=()=>dialog.close();
