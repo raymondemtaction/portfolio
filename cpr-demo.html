@@ -1,56 +1,7 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>EMT-ACTION 原版 CPR／OHCA｜作品集</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef6fb;color:#23465d;font:15px/1.65 system-ui,"Microsoft JhengHei",sans-serif}.portfolio-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#f5fafff5;border-bottom:1px solid #b6ccd9;backdrop-filter:blur(12px)}.portfolio-top a,.portfolio-top button{font:inherit;color:#23465d;text-decoration:none;padding:9px 12px;min-height:42px;border:1px solid #b6ccd9;border-radius:8px;background:#f5faff;cursor:pointer}.portfolio-top a.active{background:#2476ad;color:white;border-color:#2476ad}.portfolio-top strong{margin-right:auto}.portfolio-wrap{max-width:1500px;margin:auto;padding:16px}.portfolio-intro{margin:0 0 14px;color:#526c7e;font-size:13px}.portfolio-footer{text-align:center;padding:14px;color:#526c7e;font-size:12px}.portfolio-simple .ov-groups,.portfolio-simple .ov-progress,.portfolio-simple [data-aed-device],.portfolio-simple [data-aed-status]{display:none!important}.portfolio-simple:not([data-practice-ready=true]) .ov-main{grid-template-columns:1fr}.portfolio-simple:not([data-practice-ready=true]) .ov-main>.ov-panel:nth-child(2){display:none}.portfolio-simple .ov-main .ov-scene{height:clamp(220px,36vw,440px)}.portfolio-breath-dialog{width:min(94vw,680px);max-height:90vh;overflow:auto;border:1px solid #b6ccd9;border-radius:16px;padding:18px;color:#23465d;background:#f5faff}.portfolio-breath-dialog::backdrop{background:#142b3caa}.portfolio-breath-dialog img{display:block;width:100%;height:auto;border-radius:10px;background:#dbe7ec}.portfolio-breath-dialog h2{margin:0;font-size:20px}.breath-actions{display:flex;flex-wrap:wrap;gap:8px}.breath-actions button{font:inherit;color:#23465d;background:white;border:1px solid #b6ccd9;border-radius:8px;min-height:44px;padding:10px 14px;cursor:pointer}.breath-actions [data-answer=absent]{background:#2476ad;color:white}.portfolio-simple .ov-scene{touch-action:none}@media(max-width:720px){.portfolio-top{padding:8px;gap:6px}.portfolio-top strong{width:100%;font-size:13px}.portfolio-top a,.portfolio-top button{font-size:13px;padding:8px 10px}.portfolio-wrap{padding:10px}.portfolio-simple .ov-main .ov-scene{height:clamp(180px,58vw,300px)}.portfolio-simple[data-practice-ready=true] .ov-main{grid-template-columns:1fr}.ohca-v1 .ov-head{gap:6px}.ohca-v1 .ov-tools{margin-left:0;gap:5px}.ohca-v1 .ov-tool{padding:8px}}
 
-/* Mobile-only enlargement and guided practice layout; the original SVG and hit testing stay intact. */
-.portfolio-simple .mobile-practice-info{display:none}
-.portfolio-practice-dialog{width:min(92vw,460px);max-height:85dvh;overflow:auto;padding:18px;border:1px solid #b6ccd9;border-radius:16px;background:#f5faff;color:#23465d;font:15px/1.65 system-ui,sans-serif}
-.portfolio-practice-dialog::backdrop{background:#142b3caa}
-.portfolio-practice-dialog h2{font-size:19px;margin:0 0 10px}
-.portfolio-practice-dialog dl{margin:0}
-.portfolio-practice-dialog dt{font-weight:700;margin-top:10px}
-.portfolio-practice-dialog dd{margin:2px 0 0;color:#435d70}
-.portfolio-practice-dialog button{width:100%;min-height:44px;border:1px solid #2476ad;border-radius:9px;background:#2476ad;color:white;font:inherit;margin-top:16px;cursor:pointer}
-@media(max-width:720px){
- .portfolio-wrap:has(.portfolio-simple){padding:8px}
- .portfolio-simple .ov-main>.ov-panel:first-child .ov-scene{height:auto!important;aspect-ratio:720/370;overflow:hidden}
- .portfolio-simple .ov-main>.ov-panel:first-child .ov-original svg{width:100%;height:100%;max-height:none}
- .portfolio-simple .ov-main>.ov-panel:nth-child(2)>h3{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px}
- .portfolio-simple .mobile-practice-info{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #b6ccd9;border-radius:50%;background:#e4f0f8;color:#2476ad;font-size:22px;font-weight:700}
- .portfolio-simple .ov-main>.ov-panel:nth-child(2){scroll-margin-top:120px}
- .portfolio-simple[data-practice-ready=true] .ov-quality{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
- .portfolio-simple .ov-quality>svg{grid-column:1/-1;grid-row:1;max-height:190px}
- .portfolio-simple .ov-quality>.ov-press{grid-column:1/-1;grid-row:2;min-height:78px}
- .portfolio-simple .ov-quality>.ov-metric{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;background:#eaf3f9;border-radius:10px;padding:6px;font-size:12px}
- .portfolio-simple .ov-quality>.ov-metric strong{font-size:24px;line-height:1.2}
- .portfolio-simple .ov-quality>.ov-feedback{grid-column:1/-1}
- .portfolio-simple .ov-quality>.ov-hint{display:none}
-}
+</style></head><body><nav class="portfolio-top"><strong>EMT-ACTION · 原版互動教學</strong><a href="index.html">‹ 返回作品集</a><a id="simpleLink" href="cpr-demo.html">簡易版</a><a id="advancedLink" href="cpr-demo.html?mode=advanced">程序版</a><button type="button" onclick="location.reload()">重新練習</button></nav><main class="portfolio-wrap"><p class="portfolio-intro" id="intro"></p><div id="training"></div></main><footer class="portfolio-footer">網頁模擬，非實體安妮感測或臨床評量工具 · by ChatGPT</footer><script src="assets/ohca-original.js?v=20270101-drag1"></script><script>
+const simple=new URLSearchParams(location.search).get("mode")!=="advanced";document.getElementById(simple?"simpleLink":"advancedLink").classList.add("active");document.getElementById("intro").textContent=simple?"先俯視定位，切換側視後拖曳圓柱體完成按壓與回彈。":"程序式 OHCA：現場安全、呼吸評估、求援、定位、拖曳 CPR 與 AED。";mountOhcaTraining(document.getElementById("training"),"index.html",simple);
 
-@media(prefers-reduced-motion:reduce){.portfolio-simple *{scroll-behavior:auto!important}}
-</style></head><body><nav class="portfolio-top"><strong>EMT-ACTION · 原版互動教學</strong><a href="index.html">‹ 返回作品集</a><a id="simpleLink" href="cpr-demo.html">簡易版</a><a id="advancedLink" href="cpr-demo.html?mode=advanced">進階版</a><button type="button" onclick="location.reload()">重新練習</button></nav><main class="portfolio-wrap"><p class="portfolio-intro" id="intro"></p><div id="training"></div></main><footer class="portfolio-footer">網頁模擬，非實體安妮感測或臨床評量工具 · by ChatGPT</footer><script src="assets/ohca-original.js?v=20270101-quality5"></script><script>
-const simple=new URLSearchParams(location.search).get("mode")!=="advanced";document.getElementById(simple?"simpleLink":"advancedLink").classList.add("active");document.getElementById("intro").textContent=simple?"原版安妮胸骨定位、按壓行程、回彈、速率及節拍器。定位後即可練習，亦可觀察側視呼吸情境。":"原版 OHCA 引導式流程：現場安全、患者與呼吸評估、求援、胸骨定位、CPR 與 AED。示範時間經縮短。";mountOhcaTraining(document.getElementById("training"),"index.html",simple);
-
-/* Portfolio mobile enhancement only. Original location, compression, recoil and speed algorithms are untouched. */
-if(simple){
- const root=document.querySelector("#training .portfolio-simple"),mobile=matchMedia("(max-width:720px)");
- const panel=root?.querySelector(".ov-main>.ov-panel:nth-child(2)");
- if(root&&panel){
-  const heading=panel.querySelector("h3"),info=document.createElement("button");
-  info.type="button";info.className="mobile-practice-info";info.textContent="ⓘ";info.setAttribute("aria-label","查看 CPR 判斷依據");
-  heading.append(info);
-  const dialog=document.createElement("dialog");dialog.className="portfolio-practice-dialog";dialog.setAttribute("aria-labelledby","practice-info-title");
-  dialog.innerHTML='<h2 id="practice-info-title">CPR 判斷依據</h2><dl><dt>按壓位置</dt><dd>胸部中央、胸骨下半部；依原版安妮圖片的定位區域判斷，畫面放大不改變定位區域。</dd><dt>深度與回彈</dt><dd>長按使模擬行程下降，放開後回彈。模擬下壓行程調整為 150 毫秒、回彈為 120 毫秒，讓正常節奏下有更多操作餘裕。必須從完全回彈開始、按到底後放開並完全回彈，才計為一次完整按壓。未到底即放開、尚未回彈就再次按壓，或長時間按住底部，均會出現品質警示。深度、回彈及速率警示可以並存，各自改善後才解除。語音會合併播報，避免互相打斷。</dd><dt>按壓速率</dt><dd>依最近兩個按壓間隔的平均值換算每分鐘次數，原版參考範圍為 100–120 次／分。節拍器為 110 次／分。</dd><dt>中斷提示</dt><dd>原版在符合判定條件且中斷超過 10 秒時提示恢復胸外按壓。</dd><dt>限制</dt><dd>以上為網頁模擬程式的判定方式，非真實按壓深度（cm）、力量或臨床技能評量。</dd></dl><button type="button" data-info-close>關閉</button>';
-  root.append(dialog);
-  info.addEventListener("click",()=>{if(!dialog.open)dialog.showModal();});
-  dialog.querySelector("[data-info-close]").onclick=()=>dialog.close();
-  dialog.addEventListener("click",e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();}});
-  let pending=false,wasReady=root.dataset.practiceReady==="true";
-  const observer=new MutationObserver(()=>{const ready=root.dataset.practiceReady==="true";if(ready&&!wasReady&&mobile.matches)pending=true;wasReady=ready;});
-  observer.observe(root,{attributes:true,attributeFilter:["data-practice-ready"]});
-  const guide=()=>{if(!pending||!mobile.matches||root.dataset.practiceReady!=="true")return;pending=false;requestAnimationFrame(()=>{if(!root.isConnected)return;const nav=document.querySelector(".portfolio-top");panel.style.scrollMarginTop=(document.fullscreenElement?12:(nav?.getBoundingClientRect().height||0)+10)+"px";panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});});};
-  window.addEventListener("pointerup",guide,true);
-  window.addEventListener("pointercancel",guide,true);
-  window.addEventListener("pagehide",()=>{observer.disconnect();window.removeEventListener("pointerup",guide,true);window.removeEventListener("pointercancel",guide,true);},{once:true});
- }
-}
 </script></body></html>
