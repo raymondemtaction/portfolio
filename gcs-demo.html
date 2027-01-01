@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GCS｜患者反應評估｜急救 × AI</title><link rel="stylesheet" href="assets/detail.css"><link rel="stylesheet" href="assets/demo.css"><link rel="stylesheet" href="assets/lab.css?v=20270101-1"></head><body><canvas class="current-bg" aria-hidden="true"></canvas><nav><div class="wrap navrow"><a class="brand" href="index.html"><span class="mark">✚</span>急救 × AI</a><div class="links"><a href="demos.html">‹ Demo 中心</a><a href="index.html">首頁</a><a href="motivation.html#camp">參加動機</a></div></div></nav><main class="wrap lab detail-page"><header class="detail-head"><div class="eyebrow">INTERACTIVE DEMO · 規劃與開發中</div><h1>GCS｜患者反應評估</h1><p class="lead">沿用 START 原版患者反應及案例，在網頁進行模擬觀察與分項評估。</p><p class="notice">兩套系統目前仍在規劃與開發。本頁使用虛構資料，僅供操作展示，非正式救護、臨床判斷或專業評量。</p></header><div class="row"><button id="help" class="secondary">ⓘ 操作說明</button><button id="restart" class="secondary">重新開始</button></div><dialog id="helpDialog"><h2>操作說明</h2><p>選擇觀察或虛擬詢問按鈕，取得患者的反應。依反應選擇 E、V、M，送出後查看原版評分依據。壓力刺激只代表網頁內的模擬操作，請勿對真人嘗試。</p><p>若分項無法評估，選 NT；不將 NT 當成 1 分或強行計算總分。</p><button id="closeHelp">關閉</button></dialog><div class="workspace"><section class="card"><div class="eyebrow" id="caseNo"></div><h2>患者情境</h2><p id="caseText"></p><h3>模擬評估操作</h3><div id="stimuli" class="buttons"></div><div class="panel"><h3>患者反應</h3><div class="assessment" id="reaction"></div></div><h3>評估過程</h3><ol class="actionLog" id="logs"></ol></section><section class="card"><h2>GCS 評估表</h2><form id="scoreForm"><div id="components"></div><div class="row"><button id="submit">提交評估</button><button type="button" id="next" class="secondary" hidden>下一個情境</button></div></form><div class="result" id="feedback" role="status">先觀察患者反應，再選擇分項。</div></section></div><div class="pager"><a class="button secondary" href="demos.html">← 返回 Demo 中心</a></div></main><footer>個人學習與開發作品 · by ChatGPT</footer><script src="assets/detail.js" defer></script><script src="assets/demo.js" defer></script><script>'use strict';
+
+const actions = [
+  ['observe','先觀察'], ['call','你還好嗎？'], ['name','你叫什麼名字？'],
+  ['place','你現在在哪裡？'], ['date','今天幾月幾日？'], ['grip','幫我握住我的手'], ['command','握手再放開'],
+  ['finger','左手指甲床刺激'], ['fingerR','右手指甲床刺激'], ['neck','左側斜方肌刺激'], ['neckR','右側斜方肌刺激'], ['sternum','胸骨摩擦'], ['supra','眶上切跡刺激']
+];
+
+const cases = [
+  ['救護員抵達校園，患者短暫倒地後已坐起。',4,5,6,['我叫李大強。','我在學校。','今天是十一月二十九日。']],
+  ['患者騎車跌倒，現場在路口，今天是十一月二十九日。',3,4,6,['我叫林怡君，我剛剛是不是跌倒了？','我在自己家門口啊。','我記得是上個月。']],
+  ['患者在公園抽搐停止後仍躺在地上。',2,3,5,['不要。','水。','家。']],
+  ['患者在工作場所倒地，未觀察到頭臉外傷。',2,2,4],
+  ['患者從樓梯跌落，雙眼附近沒有明顯腫脹。',1,2,3],
+  ['患者突然倒在走廊，眼瞼與四肢未見外在阻礙。',1,1,2],
+  ['患者倒在空地，未見妨礙睜眼、發聲或四肢動作的因素。',1,1,1],
+  ['患者跌倒後雙側眼瞼腫到無法張開。現場在學校，今天是十一月二十九日。','Ec',5,6,['我叫林明芳。','我在學校。','十一月二十九日。']],
+  ['患者留置氣切，這次無法透過發聲回答。',4,'Vt',6],
+  ['患者有氣管內管，妨礙本次發聲。',3,'Ve',5],
+  ['照顧者確認患者原有失語症，本次無法取得有效語言反應。',4,'Va',6],
+  ['患者原有雙上肢癱瘓，無法評估上肢運動反應。現場在學校，今天是十一月二十九日。',4,5,'NT',['我叫王志成。','我在學校。','十一月二十九日。']]
+];
+
+const reasons = [
+  {4:'刺激前已自發睜眼。',3:'呼喚後出現睜眼。',2:'呼喚無效，指尖受壓後才睜眼。',1:'觀察、呼喚和壓力評估皆未引出睜眼。',Ec:'眼瞼腫脹使睜眼無法評估。'},
+  {5:'能正確回答姓名、地點和日期。',4:'能連貫對話，但定向回答有誤。',3:'只說可辨字詞，無法連貫對話。',2:'只有呻吟，聽不出字詞。',1:'在可評估的情況下全程無聲。',Ve:'氣管內管妨礙發聲。',Vt:'氣切妨礙本次發聲。',Va:'既有失語症使本次語言反應無法判定。'},
+  {6:'能按指令握手再放開。',5:'手抬過鎖骨伸向頭頸刺激處。',4:'手肘快速彎曲，手臂抽離刺激。',3:'手肘慢而固定地屈曲，前臂收向胸前。',2:'壓力刺激引出肘關節伸展。',1:'在可評估的情況下沒有運動反應。',NT:'既有癱瘓妨礙上肢運動評估。'}
+];
+
+function observe(patient, action) {
+  const [,e,v,m,answers] = patient;
+  const peripheral = ['finger','fingerR'].includes(action);
+  const central = ['neck','neckR','sternum','supra'].includes(action);
+  const pressure = peripheral || central;
+  const speaking = ['call','name','place','date','grip','command'].includes(action);
+  const question = ['name','place','date'].indexOf(action);
+  const eyes = e==='Ec'?'眼瞼腫脹，無法張開。':
+    e===4 || (e===3 && speaking) || (e===2 && pressure)?'張開。':'閉著。';
+  const voice = question>=0 && answers && e!==2 ? answers[question] :
+    v===3 && (pressure || (speaking && e!==2)) ? '「不要。」' : v===2 && (pressure || (speaking && e!==2 && e!==1)) ? '發出低沉呻吟。' : '沒有聽到聲音。';
+  const motions = {1:'沒有動作。',2:'雙肘伸直，前臂向內轉。',3:'雙肘緩慢屈曲，前臂固定收向胸前。',4:'手肘迅速彎曲，手臂向外抽回。',
+    5:central?(action==='sternum'?'右手伸向胸前，推開施刺激的手。':action==='supra'?'右手抬過鎖骨伸向臉部，推開施刺激的手。':action==='neck'?'右手抬過鎖骨，越過胸前抓向左肩施刺激的手。':'右手抬過鎖骨伸向右肩，推開施刺激的手。'):(action==='finger'?'左手肘快速彎曲，手臂抽回。':'右手肘快速彎曲，手臂抽回。')};
+  let movement = m==='NT'?'雙上肢原有癱瘓。':
+    ['command','grip'].includes(action) && m===6?(action==='grip'?'握住手。':'握住手，再放開。'):
+      pressure?(motions[m] || '手臂抽回。'):'沒有觀察到指令動作。';
+  if(m!=='NT'){
+    const side=action==='finger'?'左':'右';
+    if(!pressure)movement=m===6&&['command','grip'].includes(action)?(action==='grip'?'患者握住你的手。':'患者握住你的手，依指令再放開。'):'患者雙手及雙腳維持原本姿勢。';
+    else if(m===1)movement='刺激前後，患者雙手及雙腳姿勢均未改變。';
+    else if(m===2)movement='患者雙臂僵硬伸直，貼近身體兩側，前臂旋前，手腕彎曲。';
+    else if(m===3)movement='患者雙上臂貼緊身體，雙肘緩慢屈曲，雙手收向胸口，手腕向掌心彎曲。';
+    else if(m===4||(m===5&&peripheral))movement=peripheral?'患者'+side+'手肘迅速彎曲，手臂向外抽回，遠離刺激位置。':'患者手肘迅速彎曲，手臂向外抽回，未伸向刺激位置。';
+    else if(m===6)movement=peripheral?'患者將受刺激的手抽回。':'患者抬手伸向刺激位置，試圖推開你的手。';
+  }
+  return [eyes,voice,movement];
+}
+
+
+(()=>{const $=id=>document.getElementById(id),labels=[["4 自發睜眼","3 對聲音","2 對壓力","1 無反應","NT 無法評估"],["5 定向正常","4 混亂","3 可辨字詞","2 無法辨識聲音","1 無反應","NT 無法評估"],["6 遵從指令","5 定位","4 正常屈曲","3 異常屈曲","2 伸展","1 無反應","NT 無法評估"]],axes=["E","V","M"];let index=0,graded=false,records=[];const make=(t,s)=>Object.assign(document.createElement(t),{textContent:s});function run(key,label){if(graded)return;const r=observe(cases[index],key);records.push(label+"："+r.join("／"));$("reaction").replaceChildren(...r.map((v,i)=>{const d=make("div","");d.append(make("b",["睜眼","語音","動作"][i]),make("p",v));return d}));$("logs").replaceChildren(...records.map(v=>make("li",v)));}function show(){graded=false;records=[];$("caseNo").textContent="情境 "+(index+1)+" / "+cases.length;$("caseText").textContent=cases[index][0];$("components").replaceChildren(...labels.map((ls,i)=>{const l=make("label",["睜眼反應 E","語言反應 V","運動反應 M"][i]),s=document.createElement("select");s.id="score"+i;s.required=true;s.add(new Option("請選擇",""));for(const x of ls)s.add(new Option(x,x.split(" ")[0]));l.append(s);return l}));$("stimuli").replaceChildren(...actions.filter(([k])=>!["sternum","supra"].includes(k)).map(([k,label])=>{const b=make("button",label.replace("刺激","（模擬）"));b.type="button";b.className="secondary";b.onclick=()=>run(k,label);return b}));$("feedback").textContent="先觀察患者反應，再選擇分項。";$("next").hidden=true;$("submit").disabled=false;run("observe","先觀察");}$("scoreForm").onsubmit=e=>{e.preventDefault();if(graded)return;const selected=axes.map((_,i)=>$("score"+i).value);if(selected.some(x=>!x))return;graded=true;const expected=cases[index].slice(1,4),correct=expected.map(x=>typeof x==="number"?String(x):"NT"),total=correct.includes("NT")?"不可計算":correct.reduce((s,x)=>s+Number(x),0)+" 分",userTotal=selected.includes("NT")?"不可計算":selected.reduce((s,x)=>s+Number(x),0)+" 分";$("feedback").textContent=axes.map((x,i)=>x+selected[i]+" → "+x+correct[i]+"｜"+(selected[i]===correct[i]?"正確":"需修正")+"。"+reasons[i][expected[i]]).join("\n")+"\n你的總分："+userTotal+"｜參考總分："+total;for(const b of $("stimuli").children)b.disabled=true;for(let i=0;i<3;i++)$("score"+i).disabled=true;$("submit").disabled=true;$("next").hidden=false;};$("next").onclick=()=>{index=(index+1)%cases.length;show()};$("restart").onclick=()=>{index=0;show()};$("help").onclick=()=>$("helpDialog").showModal();$("closeHelp").onclick=()=>$("helpDialog").close();show()})();</script></body></html>
